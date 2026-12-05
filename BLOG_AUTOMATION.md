@@ -1,6 +1,6 @@
 # Munden AI Blog Automation
 
-This project publishes one resource article per week from generated markdown files in `content/resources`. The scheduled workflow generates one post for the current weekly run date. Historical gaps are filled only through an explicit manual backfill.
+This project publishes two resource articles per week from markdown files in `content/resources`. The scheduled workflow generates one post per run. Historical gaps are filled only through an explicit manual backfill.
 
 ## Required Secrets
 
@@ -26,16 +26,18 @@ Blog images are pulled into `public/images/blog` from Pexels. With `BLOG_IMAGE_M
 
 Do not commit API keys to the repo. For local testing, add the key to `.env.local` or export it in your shell before running the script. The generator loads `.env.local` automatically when it exists.
 
-## Weekly Workflow
+## Monday and Friday Workflow
 
-The workflow in `.github/workflows/daily-blog.yml` runs every Thursday at `17:00 UTC` (`0 17 * * 4`), which is 10:00 a.m. in Kamloops, British Columbia (permanent UTC−07:00). Its filename is retained to preserve the existing workflow path and history.
+The workflow in `.github/workflows/daily-blog.yml` is scheduled for Mondays and Fridays at `17:00 UTC` (`0 17 * * 1,5`), which is 10:00 a.m. in Kamloops, British Columbia (year-round UTC−07:00). Its filename preserves the workflow history. GitHub can queue the start, and Vercel publishes after the production build.
+
+The December 7, 2026 slot is reserved for the manual article. Scheduled runs before December 11 skip generation. The first automated slot is Friday, December 11.
 
 Each run:
 
 1. Reads `content/blog-config.json`.
 2. Reviews existing posts in `content/resources`.
 3. Fetches short summaries from configured competitor and industry URLs.
-4. Sends that compact research digest to OpenAI and generates one markdown post for the current weekly run date. Historical gaps are generated only through an explicit manual backfill dispatch.
+4. Sends that compact research digest to OpenAI and generates one markdown post for the current run date. Historical gaps are generated only through an explicit manual backfill dispatch.
 5. Gives the model a rotating set of allowed topic angles, rejects topics that overlap recent posts, and retries with a different angle.
 6. Routes Service Department, Mobile Service, and Parts Department topics to the most relevant dedicated page and adds that exact internal link if the generated body omits it.
 7. Fetches a relevant stock photo into `public/images/blog`, or uses an existing real site photo when `BLOG_IMAGE_MODE=local`.
@@ -45,7 +47,7 @@ Each run:
 
 ## No-publication workflow check
 
-Use `workflow_dispatch` with `dry_run=true` and leave `date`, `backfill_from`, and `backfill_to` empty. This generates and validates one current-date draft using the existing GitHub Actions secrets and makes billed API calls, but returns before writing the article or creating an image. The workflow skips its commit/push step, so the draft is not published. It still validates the existing library, lints, and builds. A dry run does not replace or suppress the normal Thursday publishing recurrence, and does not perform a catch-up backfill.
+Use `workflow_dispatch` with `dry_run=true` and leave `date`, `backfill_from`, and `backfill_to` empty. This generates and validates one current-date draft using the existing GitHub Actions secrets and makes billed API calls, but returns before writing the article or creating an image. The workflow skips its commit/push step, so the draft is not published. It still validates the existing library, lints, and builds. A dry run does not replace or suppress the normal Monday and Friday schedule, and does not perform a catch-up backfill.
 
 ## Local Commands
 

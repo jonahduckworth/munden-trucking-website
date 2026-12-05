@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import test from "node:test";
 
@@ -31,10 +32,34 @@ const blogWorkflowSource = fs.readFileSync(
   "utf8",
 );
 
-test("the scheduled workflow publishes one post on Thursdays at 10:00 Kamloops time", () => {
-  assert.match(blogWorkflowSource, /name: Weekly AI Blog/);
-  assert.match(blogWorkflowSource, /cron: "0 17 \* \* 4"/);
+test("the workflow schedules one post on Mondays and Fridays at 10:00 Kamloops time", () => {
+  assert.match(blogWorkflowSource, /name: Twice-Weekly AI Blog/);
+  assert.match(blogWorkflowSource, /cron: "0 17 \* \* 1,5"/);
   assert.match(blogWorkflowSource, /else\n\s+npm run blog:generate\n\s+fi/);
+});
+
+test("the December 7 manual article reserves the first Monday slot", () => {
+  const generateStep = blogWorkflowSource
+    .split("      - name: Generate blog post\n        run: |\n")[1]
+    .split("\n      - run:")[0];
+
+  function runWithoutGenerating(event, date) {
+    const commands = [
+      'date() { printf "%s\\n" "$TEST_DATE"; }',
+      'npm() { printf "%s\\n" "$*"; }',
+      generateStep,
+    ].join("\n");
+
+    return execFileSync("bash", ["-e", "-c", commands], {
+      encoding: "utf8",
+      env: { GITHUB_EVENT_NAME: event, TEST_DATE: date },
+    }).trim();
+  }
+
+  assert.match(runWithoutGenerating("schedule", "2026-12-07"), /first scheduled generation/i);
+  assert.equal(runWithoutGenerating("schedule", "2026-12-11"), "run blog:generate");
+  assert.equal(runWithoutGenerating("schedule", "2026-12-14"), "run blog:generate");
+  assert.equal(runWithoutGenerating("workflow_dispatch", "2026-12-07"), "run blog:generate");
 });
 
 test("exhausted OpenAI credits fail without rate-limit retries", async () => {
