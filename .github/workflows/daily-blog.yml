@@ -1,9 +1,9 @@
-name: Weekly AI Blog
+name: Twice-Weekly AI Blog
 
 on:
   schedule:
-    # Thursday 10:00 Kamloops time (British Columbia Pacific time, UTC-7).
-    - cron: "0 17 * * 4"
+    # Mondays and Fridays at 10:00 in Kamloops (Pacific time, UTC-7).
+    - cron: "0 17 * * 1,5"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -41,7 +41,7 @@ concurrency:
 
 jobs:
   generate:
-    name: Generate weekly resource post
+    name: Generate resource post
     runs-on: ubuntu-latest
     env:
       OPENAI_API_KEY: ${{ secrets.BLOG_OPENAI_API_KEY || secrets.OPENAI_API_KEY }}
@@ -72,6 +72,12 @@ jobs:
 
       - name: Generate blog post
         run: |
+          # December 7 is reserved for the manually written article.
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" && "$(date -u +%F)" < "2026-12-11" ]]; then
+            echo "The first scheduled generation is Friday, December 11, 2026."
+            exit 0
+          fi
+
           DATE_ARGS=()
           if [ -n "$RUN_DATE" ]; then
             DATE_ARGS+=("--date=$RUN_DATE")
@@ -119,5 +125,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- content/resources public/images/blog
-          git commit -m "Add weekly AI resource post"
+          git commit -m "Add scheduled AI resource post"
           git push
