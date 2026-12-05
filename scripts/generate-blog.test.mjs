@@ -52,7 +52,7 @@ test("the December 7 manual article reserves the first Monday slot", () => {
 
     return execFileSync("bash", ["-e", "-c", commands], {
       encoding: "utf8",
-      env: { GITHUB_EVENT_NAME: event, TEST_DATE: date },
+      env: { BASH_ENV: "/dev/null", GITHUB_EVENT_NAME: event, TEST_DATE: date },
     }).trim();
   }
 
