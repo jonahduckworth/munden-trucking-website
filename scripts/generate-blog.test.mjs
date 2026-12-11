@@ -32,9 +32,9 @@ const blogWorkflowSource = fs.readFileSync(
   "utf8",
 );
 
-test("the workflow schedules one post on Mondays and Fridays at 10:00 Kamloops time", () => {
+test("the workflow schedules one post on Mondays and Fridays at 10:07 Kamloops time", () => {
   assert.match(blogWorkflowSource, /name: Twice-Weekly AI Blog/);
-  assert.match(blogWorkflowSource, /cron: "0 17 \* \* 1,5"/);
+  assert.match(blogWorkflowSource, /cron: "7 17 \* \* 1,5"/);
   assert.match(blogWorkflowSource, /else\n\s+npm run blog:generate\n\s+fi/);
 });
 
