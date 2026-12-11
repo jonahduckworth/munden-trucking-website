@@ -2,8 +2,9 @@ name: Twice-Weekly AI Blog
 
 on:
   schedule:
-    # Mondays and Fridays at 10:00 in Kamloops (Pacific time, UTC-7).
-    - cron: "0 17 * * 1,5"
+    # Mondays and Fridays at 10:07 in Kamloops (Pacific time, UTC-7).
+    # Avoid the top-of-hour GitHub Actions scheduling peak.
+    - cron: "7 17 * * 1,5"
   workflow_dispatch:
     inputs:
       dry_run:
