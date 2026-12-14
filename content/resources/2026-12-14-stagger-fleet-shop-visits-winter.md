@@ -8,7 +8,7 @@ author: "Munden Truck & Equipment Ltd."
 readTime: "3 min read"
 image: "/images/blog/2026-12-14-stagger-fleet-shop-visits-winter.jpg"
 keywords: ["fleet maintenance Kamloops", "winter fleet scheduling", "commercial truck preventive maintenance"]
-sources: [{"title":"Munden Service Department","url":"https://mundengroup.ca/services/service-department"},{"title":"Munden Preventive Maintenance","url":"https://mundengroup.ca/services/service-department/preventive-maintenance"}]
+sources: [{"title":"Munden Service Department","url":"https://mundengroup.ca/services/service-department"},{"title":"Munden Preventive Maintenance","url":"https://mundengroup.ca/services/service-department/preventive-maintenance-fleet-programs"}]
 ---
 
 When several trucks are due for service in the same week, dropping them all off together can leave dispatch scrambling. A staggered plan gives the shop a clear order of work and gives your fleet a way to cover a route if the first visit takes longer than expected.
@@ -35,4 +35,4 @@ Use one shared record for the drop-off, latest shop update, pickup owner and nex
 
 If a truck is ready late in the day, confirm who can collect it and whether the next crew needs the truck immediately or can keep using the spare. Record any work the shop could not complete, who owns the follow-up, and the next available service window. Don’t let that unfinished work disappear when dispatch marks the unit back in service.
 
-Planning several service visits in the Kamloops area? Call [Munden’s Service Department](/services/service-department) at **250-828-2268** with your unit list, the work due and the days when you can spare each truck. Ask about [coordinated preventive maintenance](/services/service-department/preventive-maintenance) before committing all your units to the same window.
+Planning several service visits in the Kamloops area? Call [Munden’s Service Department](/services/service-department) at **250-828-2268** with your unit list, the work due and the days when you can spare each truck. Ask about [coordinated preventive maintenance](/services/service-department/preventive-maintenance-fleet-programs) before committing all your units to the same window.
