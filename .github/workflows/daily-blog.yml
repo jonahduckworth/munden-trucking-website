@@ -5,6 +5,8 @@ on:
     # Mondays and Fridays at 10:07 in Kamloops (Pacific time, UTC-7).
     # Avoid the top-of-hour GitHub Actions scheduling peak.
     - cron: "7 17 * * 1,5"
+    # If GitHub drops the primary event, this gives it a second chance.
+    - cron: "47 17 * * 1,5"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -41,7 +43,44 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  schedule-gate:
+    name: Verify the scheduled slot
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      generate: ${{ steps.gate.outputs.generate }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+      - run: node --test scripts/blog-schedule-gate.test.mjs
+      - id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          day=$(date -u +%F)
+          if compgen -G "content/resources/$day-*.md" >/dev/null; then
+            echo "generate=false" >> "$GITHUB_OUTPUT"
+            echo "A resource post is already in main for $day."
+            exit 0
+          fi
+          decision=$(gh api --paginate --slurp -X GET \
+            "repos/$GITHUB_REPOSITORY/actions/workflows/daily-blog.yml/runs" \
+            -f event=schedule -f branch=main -f created="$day" -F per_page=100 \
+            | node scripts/blog-schedule-gate.mjs "$day" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT")
+          echo "generate=$decision" >> "$GITHUB_OUTPUT"
+          echo "Scheduled generation allowed: $decision"
+
   generate:
+    needs: schedule-gate
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.schedule-gate.outputs.generate == 'true') }}
     name: Generate resource post
     runs-on: ubuntu-latest
     env:
