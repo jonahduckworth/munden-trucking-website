@@ -28,9 +28,9 @@ Do not commit API keys to the repo. For local testing, add the key to `.env.loca
 
 ## Monday and Friday Workflow
 
-The workflow in `.github/workflows/daily-blog.yml` is scheduled for Mondays and Fridays at `17:00 UTC` (`0 17 * * 1,5`), which is 10:00 a.m. in Kamloops, British Columbia (year-round UTC−07:00). Its filename preserves the workflow history. GitHub can queue the start, and Vercel publishes after the production build.
+The workflow in `.github/workflows/daily-blog.yml` has a primary trigger on Mondays and Fridays at 10:07 a.m. Kamloops time (17:07 UTC) and a backup at 10:47 a.m. (17:47 UTC). Its filename preserves workflow history. Only the first scheduled run that GitHub records for that slot may start generation. A later trigger skips even if the first one failed; it is a backup for a missing trigger, not an automatic retry. A post already on main for the date also skips generation. Manual dispatch and backfills remain separate.
 
-The December 7, 2026 slot is reserved for the manual article. Scheduled runs before December 11 skip generation. The first automated slot is Friday, December 11.
+If neither trigger appears, investigate Actions scheduling before investigating generation or model quota. If a post is committed, verify that Vercel deployed the exact commit and that the article is in the live Resources index. An Actions success alone is not a publication receipt.
 
 Each run:
 
