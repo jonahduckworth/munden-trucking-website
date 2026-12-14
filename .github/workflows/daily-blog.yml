@@ -66,6 +66,11 @@ jobs:
         run: |
           set -euo pipefail
           day=$(date -u +%F)
+          if compgen -G "content/resources/$day-*.md" >/dev/null; then
+            echo "generate=false" >> "$GITHUB_OUTPUT"
+            echo "A resource post is already in main for $day."
+            exit 0
+          fi
           decision=$(gh api --paginate --slurp -X GET \
             "repos/$GITHUB_REPOSITORY/actions/workflows/daily-blog.yml/runs" \
             -f event=schedule -f branch=main -f created="$day" -F per_page=100 \
