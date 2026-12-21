@@ -8,7 +8,7 @@ author: "Munden Truck & Equipment Ltd."
 readTime: "3 min read"
 image: "/images/blog/2026-08-12-how-to-label-and-store-critical-spare-parts-so-theyre-ready-when-a-truck-is-down.jpg"
 keywords: ["commercial truck parts Kamloops", "truck part identification", "fleet parts pickup"]
-sources: [{"title":"Munden Parts Department","url":"https://mundengroup.ca/services/parts-department"}]
+sources: [{"title":"Munden Parts Department","url":"https://mundengroup.ca/services/parts-department"},{"title":"Munden Commercial Truck and Trailer Brake and Safety Parts","url":"https://mundengroup.ca/services/parts-department/brake-safety-parts"}]
 ---
 
 A fleet unit number tells your own team which truck is down. It doesn't always tell the parts counter which version of the component is on it. Before sending someone for a replacement, give the counter enough information to check both the fit and the pickup plan.
