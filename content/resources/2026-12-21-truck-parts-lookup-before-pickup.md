@@ -25,6 +25,12 @@ If a technician identified the part, pass along the work-order reference and wha
 
 Tell them how many you need and when the shop needs the unit back. An accurate deadline helps the counter explain what can be picked up, what has to come in and what still needs to be verified.
 
+## Compare the details that can change the fit
+
+Two parts can look alike without fitting the same application. For trailer air-system parts, for example, tell the counter which trailer and axle are involved, where the part sits in the system and what the technician identified. Send the old part number if it's readable. If it isn't, ask which markings, photos or measurements would help. Don't assume the part on a neighbouring trailer is the right match just because the trailers look the same.
+
+When the shop has already removed a part, ask whether the counter wants to see it or needs a serial plate photo. If the replacement involves a core return, confirm whether there's a core charge, what needs to come back and whether the pickup driver should bring it along. Write those instructions on the work order. That way the person picking up the part doesn't have to guess what to bring, and the shop knows what to check before the truck goes back into service.
+
 ## Confirm the handoff before sending a driver
 
 Ask whether the part is in stock or needs to be ordered, whether pickup is confirmed and what name or reference the driver should give at the counter. If an alternative is offered, confirm the fit with the parts counter and coordinate with the technician before changing the order.
